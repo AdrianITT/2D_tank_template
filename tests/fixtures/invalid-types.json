@@ -1,0 +1,24 @@
+{
+  "tank": {
+    "diameter": "no es un número",
+    "cylinderHeight": 99999,
+    "orientation": "sideways"
+  },
+  "metadata": {
+    "showGrid": "sí"
+  },
+  "variants": {
+    "tank": {
+      "body": "sphere"
+    }
+  },
+  "placements": {
+    "front": {
+      "tank": {
+        "dx": "a",
+        "scale": 99
+      }
+    }
+  },
+  "extraParts": ["tank#1", "nope#2", "tank#2"]
+}

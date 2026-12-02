@@ -1,0 +1,27 @@
+{
+  "format": "tank-blueprint-cad",
+  "version": 1,
+  "config": {
+    "tank": {
+      "diameter": 700,
+      "cylinderHeight": 1500
+    },
+    "metadata": {
+      "title": "TANQUE LEGADO",
+      "drawingNumber": "LEG-001"
+    },
+    "extraPipes": ["upperPipe#2"],
+    "visibility": {
+      "tank": true,
+      "lowerLoop": false
+    },
+    "placements": {
+      "front": {
+        "lowerLoop": {
+          "dx": 40,
+          "dy": -20
+        }
+      }
+    }
+  }
+}
