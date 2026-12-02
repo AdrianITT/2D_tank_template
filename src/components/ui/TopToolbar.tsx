@@ -7,6 +7,7 @@ import {
   FileJson,
   Group,
   Image,
+  LayoutTemplate,
   MoveHorizontal,
   MoveVertical,
   RectangleHorizontal,
@@ -30,10 +31,12 @@ export function TopToolbar({
   scene,
   svgRef,
   autosaveStatus,
+  onOpenStartScreen,
 }: {
   scene: Scene;
   svgRef: RefObject<SVGSVGElement | null>;
   autosaveStatus: AutosaveStatus;
+  onOpenStartScreen: () => void;
 }) {
   const applyConfig = useBlueprintStore((state) => state.applyConfig);
   const resetConfig = useBlueprintStore((state) => state.resetConfig);
@@ -125,6 +128,16 @@ export function TopToolbar({
           <Group size={15} />
         </ToolButton>
       </div>
+
+      <button
+        type="button"
+        onClick={onOpenStartScreen}
+        title="Elegir plantilla o empezar en blanco"
+        className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-sky-400/30 bg-sky-500/10 px-2.5 text-[11px] font-semibold text-sky-200 transition hover:border-sky-300/60 hover:bg-sky-500/20"
+      >
+        <LayoutTemplate size={14} />
+        Plantillas
+      </button>
 
       <select
         aria-label="Preset"

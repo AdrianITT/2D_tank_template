@@ -2,6 +2,8 @@
 
 Editor CAD 2D en navegador para planos ortogonales (frontal, lateral y superior) de un tanque industrial con boquilla, tubería conectada, actuador y estructura de soporte.
 
+> **Manual de usuario:** [`MANUAL_DE_USUARIO.md`](./MANUAL_DE_USUARIO.md) explica paso a paso cómo usar la pantalla de inicio, las piezas, los gestos, las vistas ligadas, los grupos, el autoguardado y las exportaciones.
+
 ## Arranque
 
 ```bash
@@ -48,6 +50,7 @@ Las fases se ejecutaron en orden, sin dejar dependencias rotas entre ellas:
 | 28 · Piezas de casco | Oreja de izaje instanciable (7 formas, ojo, espesor y copias con ángulo propio o equidistantes) y tapón de drenaje roscado con medida comercial NPT/BSPP; ambos en SVG, DXF y JSON | Alta |
 | 29 · Manipulación directa | Tiradores al pasar el mouse, `Shift` + arrastre para girar, HUD con el ángulo y barra flotante de giro rápido (±15°/±90°, reset, duplicar, ocultar) sin abrir el inspector; las exportaciones siguen limpias | Alta |
 | 30 · Vistas ligadas | Mover una pieza en una vista proyecta el mismo desplazamiento a las otras dos con el signo correcto; interruptor para separar las vistas y reset conjunto al volver al anclaje | Alta |
+| 31 · Inicio con o sin plantilla | Pantalla de arranque para elegir una plantilla lista o un lienzo en blanco, con botón **Plantillas** en la barra para reabrirla | Alta |
 
 ## Reglas de arquitectura (anti-redundancia)
 
@@ -117,12 +120,13 @@ src/
 │   ├── canvas/                    Hoja, viewport, cotas, globos y notas con líder
 │   ├── parts/                     Piezas, mapas de render y SelectableGroup
 │   ├── views/                     Tres proyecciones sobre un ensamblado común
-│   └── ui/                        Barra, árbol, inspector, recuperación y referencia
+│   └── ui/                        Barra, árbol, inspector, inicio, recuperación y referencia
 └── App.tsx
 ```
 
 ## Controles
 
+- **Pantalla de inicio:** al abrir la app sin una sesión guardada se elige entre una **plantilla** (estándar, compacta, alta, acostada, muestreo, plantilla nueva o poligonal) y el **lienzo en blanco**. Si hay un borrador anterior, primero se ofrece recuperarlo; al descartarlo se muestra esta elección. El botón **Plantillas** de la barra superior la reabre en cualquier momento, y la elección se puede deshacer.
 - Clic en una pieza del plano o en el árbol → la selecciona; el inspector muestra sus parámetros.
 - `◉ / ○` en el árbol → muestra u oculta la pieza en las tres vistas.
 - Icono de papelera en el árbol o botón **Eliminar** del inspector → quita la pieza del plano y limpia su transform; se recupera con Undo o volviéndola a soltar desde la paleta.

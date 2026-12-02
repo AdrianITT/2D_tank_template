@@ -12,6 +12,7 @@ import { TopToolbar } from './components/ui/TopToolbar';
 import { TransformQuickBar } from './components/ui/TransformQuickBar';
 import { ReferencePanel } from './components/ui/ReferencePanel';
 import { RecoveryBanner } from './components/ui/RecoveryBanner';
+import { StartScreen } from './components/ui/StartScreen';
 import { redo, trackedState, undo, useBlueprintStore } from './store/useBlueprintStore';
 import { isPartInstanceId } from './model/partIds';
 import {
@@ -77,6 +78,9 @@ export default function App() {
   const [panelsVisible, setPanelsVisible] = useState(true);
   // El borrador se lee una sola vez al arrancar; no se aplica hasta confirmar.
   const [recovery, setRecovery] = useState<AutosaveDraft | null>(() => loadAutosave());
+  // Si hay una sesión anterior, primero se ofrece recuperarla; si no, se elige
+  // plantilla o lienzo en blanco antes de empezar.
+  const [startOpen, setStartOpen] = useState(() => recovery === null);
   const [autosaveStatus, setAutosaveStatus] = useState<AutosaveStatus>('idle');
 
   // Autoguardado: debounce corto sobre la configuración persistible. La foto de
@@ -152,6 +156,8 @@ export default function App() {
     clearAutosave();
     setAutosaveStatus('idle');
     setRecovery(null);
+    // Sin borrador previo el lienzo queda libre: se ofrece elegir cómo empezar.
+    setStartOpen(true);
   };
 
   // Undo/Redo puede retirar una copia del registro: la selección y la
@@ -176,6 +182,9 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      // Con la pantalla de inicio abierta, los atajos no deben cambiar el lienzo
+      // que está detrás (por ejemplo "n" borraría todo sin querer).
+      if (startOpen) return;
       const target = event.target as HTMLElement | null;
       if (
         target?.isContentEditable ||
@@ -226,7 +235,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [startOpen]);
 
   const sheetPoint = (event: DragEvent<HTMLDivElement>) =>
     sheetPointFromClient(svgRef.current, event.clientX, event.clientY);
@@ -259,7 +268,12 @@ export default function App() {
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-slate-950 text-slate-100">
-      <TopToolbar scene={scene} svgRef={svgRef} autosaveStatus={autosaveStatus} />
+      <TopToolbar
+        scene={scene}
+        svgRef={svgRef}
+        autosaveStatus={autosaveStatus}
+        onOpenStartScreen={() => setStartOpen(true)}
+      />
       {recovery && (
         <RecoveryBanner
           savedAt={recovery.savedAt}
@@ -267,6 +281,7 @@ export default function App() {
           onDiscard={discardSession}
         />
       )}
+      <StartScreen open={startOpen} onClose={() => setStartOpen(false)} />
       <div className="flex min-h-0 flex-1">
         {panelsVisible && <ComponentTree scene={scene} />}
         <BlueprintViewport

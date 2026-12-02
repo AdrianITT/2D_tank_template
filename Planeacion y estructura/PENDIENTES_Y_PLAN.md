@@ -81,6 +81,7 @@ Toda implementación debe respetar estas reglas, ya establecidas:
 | P1-08 | Alta | Tapón de drenaje con medida de rosca | Pieza instanciable anclada a la base del casco, con medida comercial de rosca (1/2–2" NPT/BSPP), ángulo, elevación y longitud roscada; atributos en inspector, alta de componentes, vistas y DXF. | M | P1-02a, P1-06 | Terminado |
 | P1-09 | Alta | Manipulación directa en el lienzo | Girar y transformar con el mouse sin abrir el inspector: tiradores al pasar el mouse, `Shift` + arrastre, HUD en vivo y barra flotante de acciones rápidas. | M | P1-06 | Terminado |
 | P1-10 | Alta | Vistas ligadas por proyección | Mover una pieza en una vista actualiza su posición en las otras dos con el signo correcto; interruptor para separar las vistas y reset conjunto. | M | P1-09 | Terminado |
+| P1-11 | Alta | Inicio con o sin plantilla | Pantalla de arranque que ofrece las plantillas existentes o un lienzo en blanco, reabrible desde la barra; sin duplicar el motor de presets. | S | — | Terminado |
 | P2-01 | Media | Flujo por lote y biblioteca de planos | Varios planos, nombres únicos y exportación por lote. | L | P0-02, P1-01 | Pendiente |
 | P2-02 | Media | Ayuda integrada y offline/PWA | La app se instala, funciona sin red y explica su uso dentro de sí misma. | M | D5 | Pendiente |
 | P2-03 | Media | Pruebas automatizadas | Red de seguridad para geometría, cotas, importación y persistencia. | M | — | En desarrollo |
@@ -1129,6 +1130,7 @@ Un pendiente se considera terminado cuando:
 | P1-08 | Terminado | 2026-12-02 | Tapón de drenaje instanciable con rosca comercial 1/2–2" NPT/BSPP, ángulo, elevación y longitud roscada. Atributos en inspector y alta de componentes; `scene.drainPlug` alimenta SVG y DXF. |
 | P1-09 | Terminado | 2026-12-02 | Manipulación directa: tiradores al pasar el mouse, `Shift` + arrastre para girar, HUD con ángulo/escala/desplazamiento y barra flotante ±15°/±90°/reset/duplicar/ocultar. Un gesto = un Undo; overlay con AABB transformado; exportaciones sin HUD ni tiradores. |
 | P1-10 | Terminado | 2026-12-02 | Vistas ligadas: `viewSync.ts` proyecta el desplazamiento entre frontal, lateral y superior con el signo de cada vista; `linkViews` activo por defecto, interruptor de cadena para separarlas y reset conjunto al anclaje. Verificado en tanque parado y acostado. |
+| P1-11 | Terminado | 2026-12-02 | Pantalla de inicio con plantillas existentes o lienzo en blanco, sin presets nuevos: reutiliza `buildPreset()` y `newBlankCanvas()`. Se abre al arrancar si no hay borrador, tras descartar uno y desde el botón **Plantillas**; los atajos globales se pausan mientras está abierta. |
 | P2-01 | Pendiente | — | — |
 | P2-02 | Pendiente | — | — |
 | P2-03 | En desarrollo | 2026-12-01 | Vitest instalado; 59 pruebas de geometría, formas, cotas, importación, autosave, etiquetas y regresión DXF. Faltan casos de vínculos, nombres de exportación y cobertura de escenas por preset. |
